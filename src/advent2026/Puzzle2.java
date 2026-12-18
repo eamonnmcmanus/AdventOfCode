@@ -40,7 +40,7 @@ public class Puzzle2 {
       try (Reader r = entry.getValue().call()) {
         String program = r.readAllAsString().trim();
         part1(name, program);
-        if (name.equals("problem")){
+        if (name.equals("problem")) {
           problem = program;
         }
       }
@@ -74,18 +74,13 @@ public class Puzzle2 {
     long distance = 0;
     int currentColour = 0;
     while (!coloursRemaining.isEmpty()) {
-      if (coloursRemaining.contains(currentColour)) {
-        distance += 6;
-        coloursRemaining.remove(currentColour);
-      } else {
-        for (int next = 5; next > 0; next--) {
-          int nextColour = Math.floorMod(currentColour + next, 6);
-          if (coloursRemaining.contains(nextColour)) {
-            distance += next;
-            coloursRemaining.remove(nextColour);
-            currentColour = nextColour;
-            break;
-          }
+      for (int next = 6; next > 0; next--) {
+        int nextColour = Math.floorMod(currentColour + next, 6);
+        if (coloursRemaining.contains(nextColour)) {
+          distance += next;
+          coloursRemaining.remove(nextColour);
+          currentColour = nextColour;
+          break;
         }
       }
     }
